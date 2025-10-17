@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Điểm Danh Thành Viên</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 400px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        h1 { text-align: center; color: #333; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        select, button { width: 100%; padding: 10px; margin-bottom: 20px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        #message { text-align: center; font-weight: bold; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Điểm Danh Nhóm</h1>
+        <form id="attendanceForm">
+            <label for="memberSelect">Chọn Tên Thành Viên:</label>
+            <select id="memberSelect" name="member_name" required>
+                <option value="">-- Chọn tên --</option>
+                </select>
+            
+            <button type="submit">Xác Nhận Điểm Danh</button>
+            <p id="message"></p>
+        </form>
+    </div>
+
+    <script>
+        // Danh sách tên thành viên bạn cung cấp
+        const members = [
+            "Hồng Niên", "Huỳnh Như", "Mai Cờ Ráp", "Nguyễn An", "Nguyễn Thuận", 
+            "Nhat Kaiz", "Nhựt Tien", "Quàng Thành Lợi", "Thanh Thanh", "Vịt Bờ Lu", 
+            "Anhyeu Em", "Bá Phước", "Đoàn Phan Hoài Nam", "Ha Ngoc Diep", 
+            "Hoàng Văn Hùng", "Mai Đăng Nhật", "Nguyễn Hải", "Nguyễn Thành Long", 
+            "Nguyễn Thiên'x", "Phan Quang Thịnh", "Tâm Như Trương", "Thúy Phượng",
+            "Ngọc Thiện nè"
+        ].sort(); // Sắp xếp theo thứ tự A-Z
+
+        const memberSelect = document.getElementById('memberSelect');
+        const attendanceForm = document.getElementById('attendanceForm');
+        const message = document.getElementById('message');
+
+        // Hàm tải danh sách tên vào Dropdown List
+        function loadMembers() {
+            members.forEach(name => {
+                const option = document.createElement('option');
+                option.value = name;
+                option.textContent = name;
+                memberSelect.appendChild(option);
+            });
+        }
+
+        // Xử lý khi nhấn nút Điểm Danh
+        attendanceForm.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            const selectedName = memberSelect.value;
+            const timestamp = new Date().toLocaleString('vi-VN');
+
+            if (!selectedName) {
+                message.textContent = "Vui lòng chọn tên thành viên!";
+                message.style.backgroundColor = '#f8d7da';
+                message.style.color = '#721c24';
+                return;
+            }
+
+            // Gửi dữ liệu điểm danh
+            // (Trong ví dụ này, chỉ hiển thị thông báo, cần bước 2 để lưu dữ liệu thực tế)
+            
+            console.log(`Đã điểm danh thành công: ${selectedName} vào lúc ${timestamp}`);
+            
+            message.textContent = `✅ Điểm danh thành công cho: ${selectedName} lúc ${timestamp}`;
+            message.style.backgroundColor = '#d4edda';
+            message.style.color = '#155724';
+            
+            // Có thể reset lại form sau khi điểm danh
+            // memberSelect.value = ""; 
+        });
+
+        // Chạy hàm tải tên khi trang web được load
+        loadMembers();
+    </script>
+</body>
+</html>
